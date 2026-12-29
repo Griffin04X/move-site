@@ -15,10 +15,8 @@ const getJSON = async (path) => {
 };
 
 // Genre id -> genre name
-const getGenreName = (id, genres) => {
-    const genre = genres.find((item) => item.id === id);
-    return genre ? genre.name : "Unknown";
-};
+const getGenreName = (id, genres) =>
+    genres.find((item) => item.id === id)?.name || "Unknown";
 
 // Prepare one card's data (no DOM here)
 const toCardData = (movie, genres) => {
